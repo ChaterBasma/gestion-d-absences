@@ -88,6 +88,12 @@
     color: var(--admin-ink);
 }
 
+.admin-theme nav .sm\:hidden a[aria-current="page"] {
+    border-left-color: var(--admin-teal);
+    color: var(--admin-ink);
+    background: #e1f4ef;
+}
+
 .admin-theme nav button {
     border-color: var(--admin-line);
     border-radius: 6px;
