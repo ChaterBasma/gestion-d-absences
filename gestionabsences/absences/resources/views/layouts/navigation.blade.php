@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
+                        <x-application-logo />
                     </a>
                 </div>
 
@@ -34,9 +34,11 @@
                             </x-nav-link>
                         @endif
                         @if(Auth::user()->role === 'admin' || Auth::user()->role === 'F')
-                            <x-nav-link :href="route('seances.index')" :active="request()->routeIs('seances.*')">
-                                {{ __('Seances') }}
-                            </x-nav-link>
+                            @if(Auth::user()->role === 'F')
+                                <x-nav-link :href="route('seances.index')" :active="request()->routeIs('seances.*')">
+                                    {{ __('Seances') }}
+                                </x-nav-link>
+                            @endif
                             <x-nav-link :href="route('affectations.index')" :active="request()->routeIs('affectations.*')">
                                 {{ __('Affectations') }}
                             </x-nav-link>
@@ -116,9 +118,11 @@
                     </x-responsive-nav-link>
                 @endif
                 @if(Auth::user()->role === 'admin' || Auth::user()->role === 'F')
-                    <x-responsive-nav-link :href="route('seances.index')" :active="request()->routeIs('seances.*')">
-                        {{ __('Seances') }}
-                    </x-responsive-nav-link>
+                    @if(Auth::user()->role === 'F')
+                        <x-responsive-nav-link :href="route('seances.index')" :active="request()->routeIs('seances.*')">
+                            {{ __('Seances') }}
+                        </x-responsive-nav-link>
+                    @endif
                     <x-responsive-nav-link :href="route('affectations.index')" :active="request()->routeIs('affectations.*')">
                         {{ __('Affectations') }}
                     </x-responsive-nav-link>
